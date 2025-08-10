@@ -167,11 +167,21 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
 
   const getTransactionIcon = (type) => {
     switch (type) {
-      case 'Transfer': return '💸';
-      case 'Mint': return '🏭';
-      case 'Burn': return '🔥';
+      case 'Transfer': return '✨';
+      case 'Mint': return '🌟';
+      case 'Burn': return '💫';
       case 'InitialGrant': return '🎁';
       default: return '📝';
+    }
+  };
+
+  const getTransactionTypeName = (type) => {
+    switch (type) {
+      case 'Transfer': return 'Star Sharing';
+      case 'Mint': return 'Star Creation';
+      case 'Burn': return 'Energy Release';
+      case 'InitialGrant': return 'Welcome Gift';
+      default: return type;
     }
   };
 
@@ -185,7 +195,7 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
             <h2>
               Welcome, <span className="username">{currentUser}</span> {isAdmin && <span className="admin-crown">👑</span>}
             </h2>
-            <p className="dashboard-role">{isAdmin ? 'Admin Dashboard' : 'User Dashboard'}</p>
+            <p className="dashboard-role">{isAdmin ? '🌟 Star Master Dashboard' : '✨ Star Guardian Dashboard'}</p>
           </div>
           <button className="btn btn-secondary logout-btn" onClick={onLogout}>🚪 Logout</button>
         </div>
@@ -197,25 +207,25 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
           className={`tab ${activeTab === 'overview' ? 'active' : ''}`}
           onClick={() => setActiveTab('overview')}
         >
-          📊 Overview
+          🎮 Game Hub
         </button>
         <button 
           className={`tab ${activeTab === 'transactions' ? 'active' : ''}`}
           onClick={() => setActiveTab('transactions')}
         >
-          📜 Transactions
+          🏆 Achievements
         </button>
         <button 
           className={`tab ${activeTab === 'users' ? 'active' : ''}`}
           onClick={() => setActiveTab('users')}
         >
-          👥 Users
+          👥 Players
         </button>
         <button 
           className={`tab ${activeTab === 'operations' ? 'active' : ''}`}
           onClick={() => setActiveTab('operations')}
         >
-          ⚙️ Operations
+          ⚔️ Actions
         </button>
       </div>
 
@@ -233,25 +243,25 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
           <div className="stats-grid">
             <div className="stat-card">
               <h3>{userBalance.toLocaleString()}</h3>
-              <p>Your Balance</p>
+              <p>Your Coins</p>
             </div>
             <div className="stat-card">
               <h3>{totalSupply.toLocaleString()}</h3>
-              <p>Total Supply</p>
+              <p>Total Coins in Game</p>
             </div>
             <div className="stat-card">
               <h3>{allUsers.length}</h3>
-              <p>Total Users</p>
+              <p>Total Players</p>
             </div>
             {userStats && (
               <>
                 <div className="stat-card">
                   <h3>{userStats.active_users}</h3>
-                  <p>Active Users</p>
+                  <p>Active Players</p>
                 </div>
                 <div className="stat-card">
                   <h3>{userStats.total_transactions}</h3>
-                  <p>Transactions</p>
+                  <p>Total Actions</p>
                 </div>
               </>
             )}
@@ -259,18 +269,18 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
 
           {/* Quick Actions */}
           <div className="card form-card">
-            <h3>🔍 Quick Balance Check</h3>
+            <h3>🔍 Player Lookup</h3>
             <form onSubmit={onCheckBalance}>
               <div className="form-group">
-                <label>User ID</label>
+                <label>Player ID</label>
                 <input
                   className="input"
                   value={checkId}
                   onChange={e => setCheckId(e.target.value)}
-                  placeholder="Enter user ID"
+                  placeholder="Enter player ID"
                 />
               </div>
-              <button className="btn btn-primary" disabled={loading}>Check</button>
+              <button className="btn btn-primary" disabled={loading}>Check Player</button>
             </form>
             {checkedUser && (
               <div className="checked-user-info">
@@ -285,10 +295,10 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
       {/* Transactions Tab */}
       {activeTab === 'transactions' && (
         <div className="card">
-          <h3>📜 Transaction History</h3>
+          <h3>🏆 Achievement History</h3>
           <div className="transaction-list">
             {transactions.length === 0 ? (
-              <p>No transactions yet</p>
+              <p>No achievements yet</p>
             ) : (
               transactions
                 .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
@@ -299,7 +309,7 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
                       {getTransactionIcon(tx.transaction_type)}
                     </div>
                     <div className="transaction-details">
-                      <div className="transaction-type">{tx.transaction_type}</div>
+                      <div className="transaction-type">{getTransactionTypeName(tx.transaction_type)}</div>
                       <div className="transaction-amount">
                         {tx.amount} {tokenInfo.symbol}
                       </div>
@@ -322,18 +332,18 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
         <>
           {/* User Search */}
           <div className="card form-card">
-            <h3>🔍 Search Users</h3>
+            <h3>🔍 Find Players</h3>
             <form onSubmit={onSearchUsers}>
               <div className="form-group">
-                <label>Search Query</label>
+                <label>Player Search</label>
                 <input
                   className="input"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Enter user ID or partial match"
+                  placeholder="Enter player ID or partial match"
                 />
               </div>
-              <button className="btn btn-primary" disabled={loading}>Search</button>
+              <button className="btn btn-primary" disabled={loading}>Find Players</button>
             </form>
             
             {searchResults.length > 0 && (
@@ -357,10 +367,10 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
 
           {/* All Users */}
           <div className="card user-list-card">
-            <h3>👥 All Users ({allUsers.length})</h3>
+            <h3>👥 All Players ({allUsers.length})</h3>
             <div className="user-list">
               {allUsers.length === 0 ? (
-                <p>No users yet</p>
+                <p>No players yet</p>
               ) : (
                 allUsers
                   .sort((a, b) => b.balance - a.balance)
@@ -385,19 +395,20 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
         <>
           {/* Transfer */}
           <div className="card form-card">
-            <h3>💸 Transfer Tokens</h3>
+            <h3>💰 Send Coins</h3>
             <form onSubmit={onTransfer}>
               <div className="form-group">
-                <label>Recipient ID</label>
+                <label>Player ID</label>
                 <input
                   className="input"
                   value={transferTo}
                   onChange={e => setTransferTo(e.target.value)}
+                  placeholder="Enter player ID"
                   required
                 />
               </div>
               <div className="form-group">
-                <label>Amount</label>
+                <label>Coin Amount</label>
                 <input
                   className="input"
                   type="number"
@@ -408,16 +419,16 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
                 />
               </div>
               <div className="form-group">
-                <label>Memo (Optional)</label>
+                <label>Message (Optional)</label>
                 <input
                   className="input"
                   value={transferMemo}
                   onChange={e => setTransferMemo(e.target.value)}
-                  placeholder="Transfer reason"
+                  placeholder="Why are you sending coins?"
                 />
               </div>
               <button className="btn btn-primary" disabled={loading || userBalance === 0}>
-                {loading ? '🔄 Sending…' : '📤 Send'}
+                {loading ? '🔄 Sending…' : '💰 Send Coins'}
               </button>
             </form>
           </div>
@@ -425,19 +436,20 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
           {/* Mint – Admin Only */}
           {isAdmin && (
             <div className="card form-card">
-              <h3>🏭 Mint Tokens (Admin)</h3>
+              <h3>🎁 Give Coins (Admin)</h3>
               <form onSubmit={onMint}>
                 <div className="form-group">
-                  <label>Recipient ID</label>
+                  <label>Player ID</label>
                   <input
                     className="input"
                     value={mintTo}
                     onChange={e => setMintTo(e.target.value)}
+                    placeholder="Enter player ID"
                     required
                   />
                 </div>
                 <div className="form-group">
-                  <label>Amount</label>
+                  <label>Coin Amount</label>
                   <input
                     className="input"
                     type="number"
@@ -453,11 +465,11 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
                     className="input"
                     value={mintReason}
                     onChange={e => setMintReason(e.target.value)}
-                    placeholder="Minting reason"
+                    placeholder="Why are you giving coins?"
                   />
                 </div>
                 <button className="btn btn-success" disabled={loading}>
-                  {loading ? '🔄 Minting…' : '🏭 Mint'}
+                  {loading ? '🔄 Giving…' : '🎁 Give Coins'}
                 </button>
               </form>
             </div>
@@ -466,10 +478,10 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
           {/* Burn – Admin Only */}
           {isAdmin && (
             <div className="card form-card">
-              <h3>🔥 Burn Tokens (Admin)</h3>
+              <h3>🔥 Remove Coins (Admin)</h3>
               <form onSubmit={onBurn}>
                 <div className="form-group">
-                  <label>Amount to Burn</label>
+                  <label>Coins to Remove</label>
                   <input
                     className="input"
                     type="number"
@@ -486,11 +498,11 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
                     className="input"
                     value={burnReason}
                     onChange={e => setBurnReason(e.target.value)}
-                    placeholder="Burning reason"
+                    placeholder="Why are you removing coins?"
                   />
                 </div>
                 <button className="btn btn-danger" disabled={loading || userBalance === 0}>
-                  {loading ? '🔄 Burning…' : '🔥 Burn'}
+                  {loading ? '🔄 Removing…' : '🔥 Remove Coins'}
                 </button>
               </form>
             </div>
@@ -501,7 +513,7 @@ const Dashboard = ({ currentUser, tokenInfo, onLogout, onTokenInfoUpdate }) => {
       {/* Refresh Button */}
       <div className="refresh-section">
         <button className="btn btn-secondary" onClick={refreshData} disabled={loading}>
-          🔄 Refresh Data
+          🔄 Refresh Game Data
         </button>
       </div>
     </div>

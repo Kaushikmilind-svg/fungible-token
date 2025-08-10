@@ -14,12 +14,12 @@ impl AppState {
         let initial_supply = 1_000_000u64;
 
         let token_info = TokenInfo {
-            name: "🍫 Chocolate".to_string(),
-            symbol: "🍫".to_string(),
+            name: "🌟 Star Token".to_string(),
+            symbol: "⭐".to_string(),
             total_supply: initial_supply,
             creator_id: creator_id.clone(),
             decimals: 18,
-            description: "".to_string(),
+            description: "Magical Star-Powered Tokens ✨".to_string(),
         };
 
         let mut balances = HashMap::new();

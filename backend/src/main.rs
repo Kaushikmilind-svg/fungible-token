@@ -20,10 +20,10 @@ async fn main() -> std::io::Result<()> {
         .and_then(|p| p.parse().ok())
         .unwrap_or(8080);
 
-    println!("🚀 Fungible Token Backend starting on http://{}:{}", host, port);
-    println!("📚 Token: 🍫 Chocolate (🍫)");
-    println!("👑 Admin ID: admin (1,000,000 🍫 initial supply)");
-    println!("🎁 New users get: 100 🍫 on registration");
+    println!("🚀 Star Token Backend starting on http://{}:{}", host, port);
+    println!("📚 Token: 🌟 Star Token (⭐)");
+    println!("👑 Admin ID: admin (1,000,000 ⭐ initial supply)");
+    println!("🎁 New users get: 100 ⭐ on registration");
 
     HttpServer::new(move || {
         let cors = Cors::default()

@@ -37,9 +37,9 @@ function App() {
   if (loading) {
     return (
       <div className="App">
-        <div className="loading">
-          <h2>🔄 Loading Token System...</h2>
-        </div>
+              <div className="loading">
+        <h2>🎮 Loading Game System...</h2>
+      </div>
       </div>
     );
   }
@@ -47,8 +47,8 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <h1>🪙 {tokenInfo?.name || 'Fungible Token'} ({tokenInfo?.symbol || 'FT'})</h1>
-        <p>Decentralized Token Management System</p>
+        <h1>🎮 {tokenInfo?.name || 'Game Token'} ({tokenInfo?.symbol || '🪙'})</h1>
+        <p>Epic Gaming Token System ⚔️</p>
       </header>
 
       <main className="App-main">
@@ -65,7 +65,7 @@ function App() {
       </main>
 
       <footer className="App-footer">
-        <p>Built with Rust 🦀 + React ⚛️</p>
+        <p>Built with Power ⚔️ + React ⚛️ + Gaming 🎮</p>
       </footer>
     </div>
   );
